@@ -51,6 +51,8 @@ Use the CLI release asset, not GitHub's automatic source-code ZIP or tarball. If
 
 Download the [CLI 0.0.1 archive](https://github.com/microsoft/azure-app-service-builder/releases/download/builder-cli-v0.0.1/azure-builder-cli-0.0.1.tgz).
 
+The release asset was replaced on November 25, 2026 without a version change. An earlier download that also reports 0.0.1 can lack newer options such as `.builderignore` support, `--active-source` or `--wait-timeout`; check installed help rather than relying on `builder --version`.
+
 Install the downloaded local archive, with the user's approval:
 
 ```shell
@@ -77,7 +79,7 @@ The [canonical product docs](https://builder.appservice.azure.com/docs/) and [cu
 
 The [skill](../plugin/skills/app-service-builder/SKILL.md) includes self-contained [readiness](../plugin/skills/app-service-builder/references/prerequisites.md), [source](../plugin/skills/app-service-builder/references/source-and-manifest.md), [model-service integration](../plugin/skills/app-service-builder/references/model-services.md), [deployment](../plugin/skills/app-service-builder/references/deployment.md), and [operations](../plugin/skills/app-service-builder/references/operations.md) references. Unsupported or unqualified workflows must not be inferred from the existence of this plugin.
 
-Version 0.1.7 targets **West US 2 (`westus2`) only** and recommends **Builder Connections first**. It updates the eleven-profile catalog, typed Connections command surface, identity/key acquisition effects, exact mappings and migrated sample contracts. It covers root-level Console/exec, multi-replica logs, privileged current-value views and help-gated newer ZIP ignore/active-source and timeout behavior. Configuration support, published CLI capability and hosted operation evidence remain separate. Discovery-first setup, separate approvals and deployed verification remain required; these are guidance improvements, not new platform capabilities.
+Version 0.1.8 targets **West US 2 (`westus2`) only** and recommends **Builder Connections first**. It reflects the replaced public CLI 0.0.1 asset, which now includes ZIP ignore files, `--active-source` and `--wait-timeout`; because earlier copies share the same version, capability comes from installed help. It keeps the eleven-profile catalog, typed Connections command surface, identity/key acquisition effects, exact mappings, migrated sample contracts, root-level Console/exec, multi-replica logs and privileged current-value views. Configuration support, published CLI capability and hosted operation evidence remain separate. Discovery-first setup, separate approvals and deployed verification remain required; these are guidance improvements, not new platform capabilities.
 
 The CLI validates an existing `builder.yaml` without creating or changing it. Use the manifest guide and selected sample for configuration guidance, and check installed command help before invocation. Local validation is optional and does not block ordinary app setup.
 
