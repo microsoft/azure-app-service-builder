@@ -61,6 +61,7 @@ function checkGuidance(skillRoot) {
     ['references/prerequisites.md', /Azure CLI is unavailable[^]*Do not install Azure CLI just for discovery/i, 'optional Azure CLI discovery'],
     ['references/prerequisites.md', /List or read resource groups[^.]*before provisioning an app/i, 'resource-group discovery'],
     ['references/prerequisites.md', /not the resource group's metadata location/i, 'app versus group region'],
+    ['references/prerequisites.md', /replaced[^]*without a version change[^]*`builder --version` therefore does not establish capability/i, 'same-version CLI asset capability'],
     ['references/prerequisites.md', /PowerShell-compatible commands on Windows[^.]*POSIX commands only in an actual POSIX shell/i, 'platform shell selection'],
     ['references/prerequisites.md', /Multiple saved accounts are not themselves an error/i, 'account-aware source access'],
     ['references/prerequisites.md', /REST response's numeric `id`[^.]*not the GraphQL\/node ID/i, 'numeric repository identity'],

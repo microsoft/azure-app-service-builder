@@ -27,7 +27,7 @@ function editJson(directory, path, edit) {
 
 test('valid package resolves the shared skill through both hosts', () => {
   assert.deepEqual(validatePlugin(), {
-    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.7', skills: 1,
+    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.8', skills: 1,
   });
 });
 
@@ -70,7 +70,7 @@ for (const [name, ending] of [['LF', '\n'], ['CRLF', '\r\n']]) {
     const directory = fixture(t);
     const file = resolve(directory, 'plugin/skills/app-service-builder/SKILL.md');
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\r\n', '\n').replaceAll('\n', ending));
-    assert.equal(validatePlugin(directory).version, '0.1.7');
+    assert.equal(validatePlugin(directory).version, '0.1.8');
   });
 }
 
@@ -178,7 +178,7 @@ for (const suffix of ['.tgz', '.tgz.sha256']) {
     const path = resolve(directory, 'docs/agent-plugin.md');
     const url = `https://github.com/microsoft/azure-app-service-builder/releases/download/builder-cli-v0.0.1-preview.1/azure-builder-cli-0.0.1${suffix}`;
     writeFileSync(path, readFileSync(path, 'utf8') + `\n[Approved release asset](${url})\n`);
-    assert.equal(validatePlugin(directory).version, '0.1.7');
+    assert.equal(validatePlugin(directory).version, '0.1.8');
   });
 }
 
@@ -436,6 +436,9 @@ const unsafeGuidance = [
     'Install with all-repository access for the user', /human-scoped GitHub consent/],
   ['confusing discovery refresh with installation coverage', 'references/prerequisites.md',
     'Refresh accounts and repositories', 'Refresh nothing', /distinct GitHub refresh actions/],
+  ['trusting the CLI version label for capability', 'references/prerequisites.md',
+    '`builder --version` therefore does not establish capability',
+    '`builder --version` establishes capability', /same-version CLI asset capability/],
   ['hiding uploaded secrets behind gitignore', 'references/deployment.md',
     'older published clients do not honor ignore files',
     'automatically excludes all secrets using .gitignore', /ZIP upload contents review/],

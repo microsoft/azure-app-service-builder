@@ -109,7 +109,7 @@ builder app create --name "<app-name>" --subscription "<subscription-id>" --reso
 
 Reuse an existing app when that is the intended target. A ZIP-only app can remain `sourceIntegrationState: "NotConfigured"`; do not install the GitHub App or run Git-backed `init` to fix that expected state.
 
-Before uploading, review every included file and obtain approval for the exact source and cloud action. Directory packaging excludes `.git`; older published clients do not honor ignore files, while newer packaging supports `.gitignore` and `.builderignore`. Inspect the installed release's actual packaging behavior; do not infer it from a source merge or assume secrets are excluded. Use a reviewed clean staging directory when necessary; never delete or overwrite the user's originals. Packaging rejects symlinks and special files. Put `builder.yaml` at the selected source root:
+Before uploading, review every included file and obtain approval for the exact source and cloud action. Directory packaging excludes `.git`; older published clients do not honor ignore files, while newer packaging supports `.gitignore` and `.builderignore`. The current public 0.0.1 asset includes ignore-aware packaging, but an earlier download of that same version may not; see [CLI install](prerequisites.md#install-builder-cli). Inspect the installed release's actual packaging behavior; do not infer it from the version number, a source merge, or assume secrets are excluded. Use a reviewed clean staging directory when necessary; never delete or overwrite the user's originals. Packaging rejects symlinks and special files. Put `builder.yaml` at the selected source root:
 
 ```shell
 builder app deploy --name "<app-name>" --subscription "<subscription-id>" --resource-group "<resource-group>" --source "<reviewed-source-directory>" --json
@@ -135,7 +135,7 @@ Do not combine either upload selector with `--commit`, `--rebuild`, `--version`,
 
 ### Rebuild configuration using retained active ZIP source
 
-Newer service/client contracts keep the active version's uploaded ZIP for configuration changes. Check `builder app deploy --help` for `--active-source` and actual target support before offering it. This builds the active source again with **current desired configuration**, not the old `--version` snapshot, and cannot capture local source edits:
+Current public docs keep the active version's uploaded ZIP for configuration changes, and the current public CLI asset includes `--active-source`. Earlier copies of the same CLI version can lack it, so check `builder app deploy --help` for `--active-source` and actual target support before offering it. This builds the active source again with **current desired configuration**, not the old `--version` snapshot, and cannot capture local source edits:
 
 ```shell
 builder app deploy --name "<app-name>" --subscription "<subscription-id>" --resource-group "<resource-group>" --active-source

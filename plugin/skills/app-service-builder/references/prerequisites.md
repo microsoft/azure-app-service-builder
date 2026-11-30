@@ -12,7 +12,9 @@ Use the CLI release asset, not GitHub's automatic source-code ZIP or tarball. If
 
 Download the [CLI 0.0.1 archive](https://github.com/microsoft/azure-app-service-builder/releases/download/builder-cli-v0.0.1/azure-builder-cli-0.0.1.tgz). This is the current public release, distinct from earlier preview tags; do not compare its version number alone to old 0.0.2 preview instructions. Verify the exact tag, installed help and supported source workflow.
 
-This published archive includes typed Connections commands, but does not establish that every command or flag in newer docs is included. Check the official releases for an actual newer CLI asset and inspect installed help; do not infer a CLI upgrade from a newer canvas release. Newer source-only ignore rules, `--active-source`, and observation-timeout options need installed capability checks. Missing newer commands require an explicitly approved compatible release or a documented Portal/ARM alternative, not a private build or guessed download.
+The release was published on November 16, 2026, but its archive asset was replaced on November 25, 2026 without a version change. The current asset includes typed Connections commands, `.gitignore`/`.builderignore` directory filtering, `--active-source` rebuilds, and `--wait-timeout`; an earlier download or installation also reporting 0.0.1 can lack them. `builder --version` therefore does not establish capability: check installed help for each needed command or flag. Replacing an installed copy with the current asset is still an install that needs explicit approval.
+
+Installed help is still not proof that every command or flag in newer docs is included. Check the official releases for an actual newer CLI asset; do not infer a CLI upgrade from a newer canvas release. Missing newer commands require an explicitly approved compatible release or a documented Portal/ARM alternative, not a private build or guessed download.
 
 After approval to install the downloaded archive:
 
