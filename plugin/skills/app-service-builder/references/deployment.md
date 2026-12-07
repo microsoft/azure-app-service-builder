@@ -73,7 +73,7 @@ For `--commit`, verify that the exact revision exists and is accessible in the c
 builder app deploy --name "<app-name>" --subscription "<subscription-id>" --resource-group "<resource-group>"
 ```
 
-Deployment waits by default. Current clients retry transient status reads, not the deployment write; older clients can stop on HTTP 429. If a wait fails or times out, follow [uncertain-write reconciliation](operations.md#uncertain-writes-and-retries) before considering another deployment. A failed local wait does not establish that the server operation failed.
+Deployment waits by default. Current clients retry transient status reads, not the deployment write; older clients can stop on HTTP 429. If admission reports `DeploymentInProgress` because a recent deployment is still cleaning up, the current asset retries that admission for up to 30 seconds with the same request ID, honoring `Retry-After`, including for uploads and `--no-wait`. If the conflict persists, check deployment history and reuse the printed `--request-id`; do not submit a new ID until the original is confirmed not accepted or cancelled. If a wait fails or times out, follow [uncertain-write reconciliation](operations.md#uncertain-writes-and-retries) before considering another deployment. A failed local wait does not establish that the server operation failed.
 
 For GitHub or retained-version deployment, use at most one selector:
 

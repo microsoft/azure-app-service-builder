@@ -27,7 +27,7 @@ function editJson(directory, path, edit) {
 
 test('valid package resolves the shared skill through both hosts', () => {
   assert.deepEqual(validatePlugin(), {
-    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.8', skills: 1,
+    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.9', skills: 1,
   });
 });
 
@@ -70,7 +70,7 @@ for (const [name, ending] of [['LF', '\n'], ['CRLF', '\r\n']]) {
     const directory = fixture(t);
     const file = resolve(directory, 'plugin/skills/app-service-builder/SKILL.md');
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\r\n', '\n').replaceAll('\n', ending));
-    assert.equal(validatePlugin(directory).version, '0.1.8');
+    assert.equal(validatePlugin(directory).version, '0.1.9');
   });
 }
 
@@ -178,7 +178,7 @@ for (const suffix of ['.tgz', '.tgz.sha256']) {
     const path = resolve(directory, 'docs/agent-plugin.md');
     const url = `https://github.com/microsoft/azure-app-service-builder/releases/download/builder-cli-v0.0.1-preview.1/azure-builder-cli-0.0.1${suffix}`;
     writeFileSync(path, readFileSync(path, 'utf8') + `\n[Approved release asset](${url})\n`);
-    assert.equal(validatePlugin(directory).version, '0.1.8');
+    assert.equal(validatePlugin(directory).version, '0.1.9');
   });
 }
 
@@ -411,7 +411,9 @@ const unsafeGuidance = [
   ['recreating partially initialized apps', 'references/deployment.md',
     'If app creation succeeds but source authorization fails', 'If setup fails, start over', /partial setup recovery/],
   ['hiding build-time variable exposure', 'references/operations.md',
-    'All components receive them during build', 'Only the backend receives variables at runtime', /variable exposure boundary/],
+    'Variables without a stored target keep build-and-runtime exposure', 'Variables are runtime-only by default', /variable exposure boundary/],
+  ['restoring per-component scaling', 'references/operations.md',
+    'Scaling is one app-wide policy', 'Scaling is configured per component', /app-wide scaling/],
   ['claiming identity settings prove runtime access', 'references/model-services.md',
     'does not prove the deployed runtime can obtain a workload token',
     'proves the deployed runtime can obtain a workload token', /model identity availability/],
