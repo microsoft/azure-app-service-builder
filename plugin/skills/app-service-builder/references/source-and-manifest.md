@@ -94,7 +94,7 @@ Connection-owned settings and generated identity outputs are server-runtime-only
 
 ## Next.js standalone
 
-Follow the [standalone contract](https://builder.appservice.azure.com/docs/reference/runtimes/#nextjs-standalone-requirements) and current [Next.js sample](https://github.com/AzureAppService/app-service-builder-nextjs). Demonstrated hosted behavior used Next.js 16.3.7 and Node.js 24 in West US 2; the sample now pins 16.4.4, which needs its own target verification. SSR, routing/client navigation, public/framework assets, image optimization, and JSON handlers are distinct checks.
+Follow the [standalone contract](https://builder.appservice.azure.com/docs/reference/runtimes/#nextjs-standalone-requirements) and current [Next.js sample](https://github.com/AzureAppService/app-service-builder-nextjs). Demonstrated hosted behavior used Next.js 16.3.7 and Node.js 24 in West US 2; inspect the sample's current dependency pins, which need their own target verification. SSR, routing/client navigation, public/framework assets, image optimization, and JSON handlers are distinct checks.
 
 Keep `output: "standalone"` in Next.js configuration and the production standalone asset-preparation step, including assets needed inside the compute artifact. Use the adapter's Node.js compute/static contract, not `role: static`, generic SPA fallback, or a scalar static `output`. Default startup binds `HOSTNAME=0.0.0.0` and runs `node server.js` on port 3000; preserve binding, port, and an implemented health route when overriding it.
 
