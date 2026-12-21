@@ -164,6 +164,8 @@ function checkGuidance(skillRoot) {
     ['references/operations.md', /Disconnect may not stop the remote process/i, 'exec uncertain outcome'],
     ['references/deployment.md', /--active-source` combines only[^]*cannot capture local source edits|cannot capture local source edits[^]*--active-source` combines only/i, 'active ZIP source boundary'],
     ['references/source-and-manifest.md', /supported major\/minor in `platformVersion`[^]*not an SDK patch\/build/i, 'manifest runtime version shape'],
+    ['references/source-and-manifest.md', /non-root `base` require `builder\.yaml`[^]*proxy must strip the prefix/i, 'static non-root base boundary'],
+    ['references/deployment.md', /Deployments\*\* write permission[^]*status reporting is skipped and the Builder deployment is unaffected/i, 'GitHub deployment status permission'],
     ['references/operations.md', /default is \*\*0-1 replicas\*\*[^]*New\/changed policies require minimum \*\*0\*\*[^]*no supported customer setting to disable idle sleep/i, 'sleeping scaling default'],
     ['references/operations.md', /Portal \*\*Log stream\*\*[^]*up to 5 instances[^]*runtimeLogs\/read/i, 'Portal runtime logs'],
     ['references/operations.md', /case-sensitive[^]*exact-name collisions across all runtime sources fail/i, 'variable case sensitivity'],
