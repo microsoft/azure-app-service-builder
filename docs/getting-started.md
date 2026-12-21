@@ -407,11 +407,13 @@ assuming a CLI flag or saved setting proves availability.
 Check the current supported Connections service list first. Prefer Connections
 when the service is listed; otherwise use the service's standard SDK/API
 connection method and documented configuration. A failed lookup is not proof
-the service is absent. The catalog exposes eleven profiles; configuration
-availability is not service-access proof.
+the service is absent. The published catalog lists twenty-one profiles; use
+only those the app's catalog advertises. Configuration availability is not
+service-access proof.
 Operation evidence covers managed-identity Blob Storage, Foundry, PostgreSQL and
 bounded Application Insights ingestion, not every sample or protected mode.
-The current CLI includes typed `connections add <service>` / `update <service>`.
+The current CLI includes typed `connections add <service>` / `update <service>`
+for the original eleven services; check installed help for newer services.
 Review identity-assignment and possible missing-key acquisition effects before
 choosing authentication; prefer explicit managed identity. Map names to the
 actual app SDK and keep endpoint settings in Connections, not manual Variables.

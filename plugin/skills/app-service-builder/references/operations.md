@@ -32,6 +32,10 @@ Version and deployment IDs must come from actual history. Use build logs to diag
 
 Portal **Versions** now includes production status, deployment history and component build logs in version details; do not require a separate Deployments menu to exist. Lists are newest first. Check installed help for version `--status`/`--page` and deployment `--status`/`--app-version` filters; deployment lists can collect all matching pages automatically while retaining array JSON. Filtered or partially loaded history is not proof an operation/version is absent.
 
+History can include operator-initiated deployments with trigger `runtimeImageUpdate`. These rebuild the running version's saved source, settings, connections and current networking on a patched runtime image, follow normal readiness rollout, and leave the previous deployment serving on failure. A resulting new version is expected servicing, not an unexplained user deployment. Servicing skips stopped apps, apps with a deployment in progress, and apps with undeployed networking changes.
+
+Builder-managed build, deployment and persisted runtime-log blobs have a 30-day lifecycle policy measured from last modification; deletion is asynchronous. Version and deployment history outlive their logs, so an empty or partial older log is not evidence the build or deployment produced no output. The live log stream and logs exported to a customer workspace are outside this policy.
+
 ### Read active runtime logs
 
 Check `builder app replica list --help` and `builder app logs --help`. Read IDs from the active app, not old deployment history:
@@ -62,6 +66,8 @@ Use the [deployed-app authentication guide](https://builder.appservice.azure.com
 
 An anonymous, authentication-disabled check can observe removal of synthetic headers on that deployment; it does not qualify authenticated principal injection, group claims, access rules, or universal unforgeability across proxy configurations. Report the observed mode and route separately from untested authentication behavior. Do not describe a synthetic header test as authentication or authorization success; actual sign-in and application permission checks need their own approved verification.
 
+Cookie-authenticated state-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) and WebSocket handshakes need exactly one `Origin` header matching the app's HTTPS host and port without a trailing slash. Missing, `null`, malformed or foreign origins return HTTP 403 before reaching the app, and the check is always enforced. For such 403s, inspect the page's referrer policy or sandboxed/`data:` form context; do not disable authentication or proxy the request to bypass the check.
+
 ## Configure visitor authentication
 
 Read the [authentication guide](https://builder.appservice.azure.com/docs/guides/authentication/) and installed help for `builder app auth show`, `set`, and `update`. Use Portal/ARM when the installed CLI lacks them. Management login, GitHub source authorization, and visitor sign-in are separate.
@@ -78,7 +84,7 @@ Scaling is one app-wide policy for the app's compute runtime, not a per-componen
 
 Without a saved policy, the default is **0-1 replicas**. New/changed policies require minimum **0**, HTTP scaling is always enabled, and optional CPU/memory targets add signals. Legacy positive minimums remain effective/read-only until the next save changes them to zero. There is no supported customer setting to disable idle sleep or guarantee always-warm/background execution. `--disable` removes saved policy and restores 0-1, not sleeping-off.
 
-Explain five-to-six-minute idle sleep, cold starts, and request-interruption risks before a scaling change. Background work, SSE and WebSockets do not prevent sleep; retried writes can repeat effects. Eligible image-backed versions are required. Obtain approval for the exact app, maximum and targets, especially converting an existing warm policy. Saved policy and a replica snapshot do not establish continuous availability or live utilization metrics.
+Explain five-to-six-minute idle sleep, wake latency, and request-interruption risks before a scaling change. The next request resumes the app from a memory and disk snapshot; after about four hours asleep the snapshot expires and the next request is a cold start. Apps last deployed or scaled before snapshot resume shipped wake in a fresh process until their next deploy or scaling change. A resumed process keeps memory, but open database and network connections may have closed; app code should reconnect on failure. Background work, SSE and WebSockets do not prevent sleep; retried writes can repeat effects. Eligible image-backed versions are required. Obtain approval for the exact app, maximum and targets, especially converting an existing warm policy. Saved policy and a replica snapshot do not establish continuous availability or live utilization metrics.
 
 Documented customer allowances are 15 apps/subscription, `small` compute only, 2 maximum replicas/app and 30/subscription. Replica admission counts configured maxima and in-flight increases, not just running replicas. Effective limits can differ by rollout; an allowance does not reserve regional capacity. Do not retain obsolete fixed build-rate/concurrency/time limits that current docs no longer promise.
 

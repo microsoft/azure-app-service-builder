@@ -27,7 +27,7 @@ function editJson(directory, path, edit) {
 
 test('valid package resolves the shared skill through both hosts', () => {
   assert.deepEqual(validatePlugin(), {
-    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.10', skills: 1,
+    marketplace: 'azure-app-service-builder', plugin: 'builder', version: '0.1.11', skills: 1,
   });
 });
 
@@ -70,7 +70,7 @@ for (const [name, ending] of [['LF', '\n'], ['CRLF', '\r\n']]) {
     const directory = fixture(t);
     const file = resolve(directory, 'plugin/skills/app-service-builder/SKILL.md');
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\r\n', '\n').replaceAll('\n', ending));
-    assert.equal(validatePlugin(directory).version, '0.1.10');
+    assert.equal(validatePlugin(directory).version, '0.1.11');
   });
 }
 
@@ -178,7 +178,7 @@ for (const suffix of ['.tgz', '.tgz.sha256']) {
     const path = resolve(directory, 'docs/agent-plugin.md');
     const url = `https://github.com/microsoft/azure-app-service-builder/releases/download/builder-cli-v0.0.1-preview.1/azure-builder-cli-0.0.1${suffix}`;
     writeFileSync(path, readFileSync(path, 'utf8') + `\n[Approved release asset](${url})\n`);
-    assert.equal(validatePlugin(directory).version, '0.1.10');
+    assert.equal(validatePlugin(directory).version, '0.1.11');
   });
 }
 
@@ -341,8 +341,14 @@ const unsafeGuidance = [
     'masked UI is not proof plaintext was never read',
     'masked UI proves no plaintext is read', /masked value-read boundary/],
   ['all expanded profiles assumed unavailable', 'references/model-services.md',
-    'eleven enabled configuration profiles',
+    'twenty-one enabled configuration profiles',
     'three enabled profiles only', /expanded catalog qualification/],
+  ['assuming the public CLI types every documented connection', 'references/model-services.md',
+    'lacks the newer Foundry model/agent/IQ, Functions, AI Gateway and API Management commands',
+    'includes every documented connection command', /newer connection CLI boundary/],
+  ['changing destination authentication to fit a profile', 'references/model-services.md',
+    'change a destination\'s authentication to fit a profile without the owner\'s explicit approval',
+    'make the trigger anonymous so the profile works', /destination authentication change boundary/],
   ['exec treated as harmless diagnostics', 'references/operations.md',
     'obtain separate execution approval',
     'execute without any approval', /privileged exec approval/],
@@ -358,6 +364,12 @@ const unsafeGuidance = [
   ['runtime platform version pins SDK patch', 'references/source-and-manifest.md',
     'not an SDK patch/build',
     'prefer an exact SDK patch/build', /manifest runtime version shape/],
+  ['static non-root base served at the prefix', 'references/source-and-manifest.md',
+    'proxy must strip the prefix',
+    'Builder serves files beneath the base path', /static non-root base boundary/],
+  ['missing GitHub status treated as failure', 'references/deployment.md',
+    'status reporting is skipped and the Builder deployment is unaffected',
+    'the Builder deployment fails without that permission', /GitHub deployment status permission/],
   ['ignore rules filter existing archives', 'references/deployment.md',
     'These filters do not scan for secrets and never apply to an existing ZIP uploaded unchanged',
     'These filters remove secrets from every archive', /ZIP archive filter boundary/],
